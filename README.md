@@ -1,27 +1,7 @@
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=220&section=header&text=Геометрия%20-%20III%20Част&fontSize=48&fontAlignY=37&fontColor=ffffff&animation=fadeIn&desc=Теория%20и%20Практика&descAlignY=55&descSize=16" />
-</p>
-<div align="center">
+# Projective geometry
 
-  <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&size=22&duration=2500&pause=800&color=6A11CB&center=true&vCenter=true&width=600&lines=Хомогенни+Координати+и+Безкрайни+Елементи;Разширени+Евклидови+Пространства;Линейни+%26+Афинни+Трансформации;Tips+And+Tricks;Постановки+и+Решения" />
+Four C++ calculators accompany my Geometry III materials at Sofia University. Try projecting a point onto a plane, then change the projection center to see how the homogeneous coordinates change.
 
-  <br><br>
-
-  <img src="https://img.shields.io/badge/LaTeX-%D0%97%D0%B0%20%D0%9D%D0%B0%D0%BF%D1%80%D0%B5%D0%B4%D0%BD%D0%B0%D0%BB%D0%B8-blue?style=for-the-badge&logo=latex">  
-  <img src="https://img.shields.io/badge/Математика-Увод%20в%20Проективната%20Геометрия-purple?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Ниво-Университетско-orange?style=for-the-badge">
-
-</div>
-
-# 📐 Geometry: Нека полудеем заедно
-  
-### ✍️ Никола Топалов  
-
----
-
-📘 Материали на български език, структурирани и оформени на LaTeX.
-
----
 ## C++17 calculators
 
 The [course notes](geometry-3-study-material/geometry-chapter-3.pdf), [worked problems](geometry-3-problems-and-solutions/problems.md), [summary](geometry-3-summary/geometry-summary-and-tips.md) and [sample exam](Written-Exam/Written-Exam-Example-Problems.pdf) are in Bulgarian. The four [calculators](computation-tools/) have English prompts.
@@ -44,6 +24,8 @@ This projects $(2,4,-1)$ from $(0,0,1)$ onto $z=0$. The result `[ 2, 4, 0, 2 ]` 
 | `quaternion-multiplication` | Run the built-in example or supply eight command-line arguments in the order `w1 x1 y1 z1 w2 x2 y2 z2`. |
 
 For example, `build/bin/quaternion-multiplication 0 1 0 0 0 0 1 0` computes $ij=k$. Reverse the two groups of four to get $ji=-k$.
+
+## Course guide in Bulgarian
 
 ## 🎯 Цел
 
