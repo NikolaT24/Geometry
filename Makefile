@@ -18,14 +18,20 @@ TOOLS := $(patsubst $(TOOLS_DIR)/%.cpp,%,$(SOURCES))
 PROGRAMS := $(addprefix $(BIN_DIR)/,$(TOOLS))
 
 WRITTEN_EXAM_FILES := \
-	$(WRITTEN_EXAM_DIR)/Assumptions.md \
+	$(wildcard $(WRITTEN_EXAM_DIR)/Old-Exams/*/*.jpeg) \
 	$(WRITTEN_EXAM_DIR)/Written-Exam-Example-Problems.pdf
 
-.PHONY: all tools docs written-exam clean rebuild debug release sanitize list run help $(TOOLS)
+.PHONY: all tools docs written-exam check clean rebuild debug release sanitize list run help $(TOOLS)
 
 all: tools docs
 
 tools: $(PROGRAMS)
+
+check: tools
+	python3 tests/calculators.py "$(BIN_DIR)"
+
+$(PROGRAMS): $(TOOLS_DIR)/number-input.hpp
+$(BIN_DIR)/central-projection-calculator $(BIN_DIR)/central-projection-matrix-calculator: $(TOOLS_DIR)/projection.hpp
 
 docs: written-exam
 
@@ -60,7 +66,9 @@ list:
 clean:
 	$(RM) -r $(BUILD_DIR)
 
-rebuild: clean all
+rebuild:
+	$(MAKE) clean
+	$(MAKE) all
 
 debug:
 	$(MAKE) clean
@@ -83,6 +91,7 @@ help:
 		'make tools                   Build every C++ calculator' \
 		'make docs                    Validate documentation bundles' \
 		'make written-exam            Validate the Written-Exam bundle' \
+		'make check                   Test the calculators with Python 3' \
 		'make list                    List tools and Written-Exam files' \
 		'make <tool-name>             Build one calculator' \
 		'make run TOOL=<tool-name>    Build and run one calculator' \

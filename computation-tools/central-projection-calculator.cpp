@@ -1,65 +1,29 @@
-#include <iostream>
-#include <vector>
+#include "projection.hpp"
 #include <iomanip>
 
-int main() {
-    std::cout << "Enter the coordinates for the center of projection S (x y z t):" << std::endl;
-    std::vector<double> S(4);
-    for (int i = 0; i < 4; ++i) {
-        std::cin >> S[i];
+int main() try {
+    const auto matrix = projection::readProjection();
+    const auto point = projection::readVector("Enter the coordinates of the point to project X (x y z t):");
+    projection::Vector projected{};
+    for (std::size_t i = 0; i < projected.size(); ++i) {
+        projected[i] = projection::dot(matrix[i], point);
     }
 
-    std::cout << "Enter the coefficients of the projection plane pi (A B C D):" << std::endl;
-    std::vector<double> pi(4);
-    for (int i = 0; i < 4; ++i) {
-        std::cin >> pi[i];
-    }
-
-    std::cout << "Enter the coordinates of the point to project X (x y z t):" << std::endl;
-    std::vector<double> X(4);
-    for (int i = 0; i < 4; ++i) {
-        std::cin >> X[i];
-    }
-    
-    double pi_S = 0.0;
-    for (int i = 0; i < 4; ++i) {
-        pi_S += pi[i] * S[i];
-    }
-
-    if (pi_S == 0.0) {
-        std::cerr << "Error: The center of projection S lies on the projection plane pi." << std::endl;
-        std::cerr << "Central projection is undefined in this case." << std::endl;
+    // t = 0 alone is valid. Only the zero vector fails to represent a point.
+    if (projected == projection::Vector{}) {
+        std::cerr << "Error: Projection is undefined at the center of projection.\n";
         return 1;
     }
 
-    std::vector<std::vector<double>> M(4, std::vector<double>(4, 0.0));
-    
-    for (int i = 0; i < 4; ++i) {
-        for (int j = 0; j < 4; ++j) {
-            double outer_product_element = S[i] * pi[j];
-            
-            if (i == j) {
-                M[i][j] = pi_S - outer_product_element;
-            } else {
-                M[i][j] = 0.0 - outer_product_element;
-            }
-        }
+    std::cout << "\n--- Results ---\nProjected Point X* in homogeneous coordinates:\n[ "
+              << std::setprecision(12);
+    for (std::size_t i = 0; i < projected.size(); ++i) {
+        if (i) std::cout << ", ";
+        std::cout << projected[i];
     }
-
-    std::vector<double> X_star(4, 0.0);
-    for (int i = 0; i < 4; ++i) {
-        for (int j = 0; j < 4; ++j) {
-            X_star[i] += M[i][j] * X[j];
-        }
-    }
-
-    std::cout << "\n--- Results ---\n";
-    std::cout << "Projected Point X* in homogeneous coordinates:\n";
-    std::cout << "[ ";
-    for (int i = 0; i < 4; ++i) {
-        std::cout << std::fixed << std::setprecision(4) << X_star[i] << (i < 3 ? ", " : " ");
-    }
-    std::cout << "]" << std::endl;
-
+    std::cout << " ]\n";
     return 0;
+} catch (const std::exception& error) {
+    std::cerr << "Error: " << error.what() << '\n';
+    return 1;
 }

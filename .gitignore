@@ -78,3 +78,6 @@ _minted-*/
 !/Written-Exam/**/
 !/Written-Exam/**/*.md
 !/Written-Exam/**/*.pdf
+
+__pycache__/
+*.py[cod]

@@ -20,9 +20,31 @@
 ---
 
 📘 Материали на български език, структурирани и оформени на LaTeX.
-</div>
 
 ---
+## C++17 calculators
+
+The [course notes](geometry-3-study-material/geometry-chapter-3.pdf), [worked problems](geometry-3-problems-and-solutions/problems.md), [summary](geometry-3-summary/geometry-summary-and-tips.md) and [sample exam](Written-Exam/Written-Exam-Example-Problems.pdf) are in Bulgarian. The four [calculators](computation-tools/) have English prompts.
+
+From the repository root, use GNU Make and a C++17 compiler. Only the tests require Python 3.
+
+```sh
+make
+make check
+printf '0 0 1 1  0 0 1 0  2 4 -1 1\n' | build/bin/central-projection-calculator
+```
+
+This projects $(2,4,-1)$ from $(0,0,1)$ onto $z=0$. The result `[ 2, 4, 0, 2 ]` represents $(1,2,0)$ after division by the last coordinate. A nonzero vector ending in zero represents a point at infinity. Projection at the center is undefined.
+
+| Executable in `build/bin/` | Input |
+| --- | --- |
+| `central-projection-calculator` | Center, plane, then point. Use four homogeneous coordinates for each point and four coefficients for the plane. |
+| `central-projection-matrix-calculator` | Center and plane only. Prints the 4 × 4 projection matrix. |
+| `inverse-matrix-calculator` | Dimension from 1 to 1024, then entries in row order. Uses scaled partial pivoting. |
+| `quaternion-multiplication` | Run the built-in example or supply eight command-line arguments in the order `w1 x1 y1 z1 w2 x2 y2 z2`. |
+
+For example, `build/bin/quaternion-multiplication 0 1 0 0 0 0 1 0` computes $ij=k$. Reverse the two groups of four to get $ji=-k$.
+
 ## 🎯 Цел
 
 Липсва достъпна онлайн информация по тези теми. Поради тази липса реших да създам този ресурс, за да помогна на студентите да разберат материала по-добре. Целта е да се предоставят ясни обяснения, структурирани записки и полезни примери, които да направят ученето по-лесно и по-достъпно.
