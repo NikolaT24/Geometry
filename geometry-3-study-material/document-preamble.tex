@@ -1,10 +1,10 @@
 \documentclass[12pt]{article}
 
+\usepackage{cmap}
 \usepackage[T2A]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[bulgarian]{babel}
-\usepackage{tempora}
-\usepackage{cmap}
+\IfFileExists{tempora.sty}{\usepackage{tempora}}{}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{amsthm}
@@ -15,6 +15,7 @@
 \usepackage{wrapfig}
 \usepackage{geometry}
 \usepackage{pict2e}
+\usepackage[dvipsnames]{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{calc,
                 positioning,
@@ -23,7 +24,6 @@
 \usepackage{tikz-cd}
 \usepackage{tikz-3dplot}
 \usepackage{tkz-euclide}
-\usepackage[dvipsnames]{xcolor}
 \usepackage[most]{tcolorbox}
 \usepackage{tocloft}
 \usepackage{titlesec}
@@ -153,17 +153,17 @@
 \tl_gset:Nn \g_geom_title_tl {
     Геометрия
    }
-\tl_gset:Nn \g_geom_volume_tl {III част
+\tl_gset:Nn \g_geom_volume_tl {III~част
    }
 \tl_gset:Nn \g_geom_program_tl {
     Софтуерно\\[0.2cm]инженерство
   }
 \tl_gset:Nn \g_geom_author_tl {
-    ас. Никола Топалов
+    ас.~Никола~Топалов
   }
 \tl_gset:Nn \g_geom_footer_tl{
     Факултет\ по\ математика\ и\ информатика\\[0.2cm]
-    2026 г. $\bullet$ София
+    2026~г.~$\bullet$~София
   }
 
 \keys_define:nn {
@@ -210,7 +210,8 @@
 
 \NewDocumentCommand{\geomtitle}{}{
     \begin{titlepage}
-    
+    % The numbered text also starts at page 1. Give it the page.1 anchor.
+    \hypersetup{pageanchor=false}
     \thispagestyle{empty}
 
     \begin{tikzpicture}[remember picture, overlay]
@@ -355,8 +356,8 @@
             at ([xshift=2.35cm,yshift=-6.15cm]current page.north west){
             \begin{minipage}{8.25cm}
                 \raggedright
-                {\fontsize{54}{60}\selectfont\bfseries\color{mainblue}\printgeomtitle}\\[0.28cm]
-                {\fontsize{24}{30}\selectfont\bfseries\color{accent}\printgeomvolume}
+                {\fontsize{35.83}{60}\selectfont\bfseries\color{mainblue}\printgeomtitle}\\[0.28cm]
+                {\fontsize{24.88}{30}\selectfont\bfseries\color{accent}\printgeomvolume}
             \end{minipage}
         };
 

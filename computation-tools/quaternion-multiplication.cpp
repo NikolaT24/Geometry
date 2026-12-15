@@ -17,6 +17,10 @@ struct Quaternion {
         );
     }
 
+    bool isZero() const {
+        return w == 0 && x == 0 && y == 0 && z == 0;
+    }
+
     void print() const {
         std::cout << w << (x < 0 ? " - " : " + ") << std::abs(x) << "i"
                        << (y < 0 ? " - " : " + ") << std::abs(y) << "j"
@@ -42,6 +46,11 @@ int main(int argc, char* argv[]) {
     }
 
     const Quaternion result = q1 * q2;
+    // The quaternion norm is multiplicative, so nonzero factors cannot give zero.
+    if (result.isZero() && !q1.isZero() && !q2.isZero()) {
+        std::cerr << "Error: Quaternion multiplication underflowed.\n";
+        return 1;
+    }
     for (double component : {result.w, result.x, result.y, result.z}) {
         if (!std::isfinite(component)) {
             std::cerr << "Error: Quaternion multiplication overflowed.\n";

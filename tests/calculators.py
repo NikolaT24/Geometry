@@ -72,6 +72,15 @@ class Calculators(unittest.TestCase):
         for args in (["1"], ["0"] * 7 + ["1x"], ["1e308"] * 8):
             self.execute(MULTIPLY, args=args, invalid=True)
 
+    def test_underflow_is_not_an_exact_zero(self):
+        self.execute(PROJECT, SETUP + "2 4 1e-99999 1", invalid=True)
+        self.assertEqual(self.rows(PROJECT, SETUP + "2 4 0e-9 1"), [[2, 4, 0, 1]])
+        scalar = ["1e-200", "0", "0", "0"]
+        self.execute(MULTIPLY, args=scalar + scalar, invalid=True)
+        self.execute(MULTIPLY, args=scalar + ["1e-400", "0", "0", "0"], invalid=True)
+        self.assertIn("q1 * q2 = 0 + 0i + 0j + 0k",
+                      self.execute(MULTIPLY, args=scalar + ["0"] * 4))
+
 
 if __name__ == "__main__":
     unittest.main()
