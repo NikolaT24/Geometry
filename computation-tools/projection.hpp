@@ -25,10 +25,23 @@ inline Vector readVector(const char* prompt) {
     return values;
 }
 
+// In homogeneous coordinates a zero final component changes a finite
+// point into a direction. A nonzero product rounded to zero is unsafe.
+inline long double checkedProduct(long double a, long double b) {
+    const auto product = a * b;
+    if (!std::isfinite(product)) {
+        throw std::overflow_error("Rescale the homogeneous coordinates.");
+    }
+    if (product == 0 && a != 0 && b != 0) {
+        throw std::underflow_error("Rescale the homogeneous coordinates.");
+    }
+    return product;
+}
+
 inline long double dot(const Vector& a, const Vector& b) {
     long double sum = 0, magnitude = 0;
     for (std::size_t i = 0; i < a.size(); ++i) {
-        const auto term = a[i] * b[i];
+        const auto term = checkedProduct(a[i], b[i]);
         sum += term;
         magnitude += std::abs(term);
     }
@@ -55,10 +68,7 @@ inline Matrix readProjection() {
         matrix[i][i] = dot(otherTerms, center);
         for (std::size_t j = 0; j < matrix[i].size(); ++j) {
             if (i == j || center[i] == 0 || plane[j] == 0) continue;
-            matrix[i][j] = -center[i] * plane[j];
-            if (!std::isfinite(matrix[i][j])) {
-                throw std::overflow_error("Rescale the homogeneous coordinates.");
-            }
+            matrix[i][j] = checkedProduct(-center[i], plane[j]);
         }
     }
     return matrix;

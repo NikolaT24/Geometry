@@ -68,6 +68,12 @@ class Calculators(unittest.TestCase):
         self.assertIn("q1 * q2 = 0 + 0i + 0j + 1k", self.execute(MULTIPLY, args=i + j))
         self.assertIn("q1 * q2 = 0 + 0i + 0j - 1k", self.execute(MULTIPLY, args=j + i))
 
+    def test_projection_underflow_does_not_invent_a_point_at_infinity(self):
+        # The input lies on z=0 with nonzero t. Its projection must stay finite.
+        # If t shrinks to zero when multiplied, require a rescale instead.
+        self.execute(PROJECT, "0 0 1e-3000 1e-3000  0 0 1 0  1 0 0 1e-3000", invalid=True)
+        self.execute(MATRIX, "1e-3000 0 1 1  0 1e-3000 1 0", invalid=True)
+
     def test_bad_quaternion(self):
         for args in (["1"], ["0"] * 7 + ["1x"], ["1e308"] * 8):
             self.execute(MULTIPLY, args=args, invalid=True)
