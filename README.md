@@ -14,7 +14,7 @@ make check
 printf '0 0 1 1  0 0 1 0  2 4 -1 1\n' | build/bin/central-projection-calculator
 ```
 
-This projects $(2,4,-1)$ from $(0,0,1)$ onto $z=0$. The result `[ 2, 4, 0, 2 ]` represents $(1,2,0)$ after division by the last coordinate. A nonzero vector ending in zero represents a point at infinity. Projection at the center is undefined.
+This projects **(2, 4, −1)** from **(0, 0, 1)** onto **z = 0**. The result `[ 2, 4, 0, 2 ]` represents **(1, 2, 0)** after division by the last coordinate. A nonzero vector ending in zero represents a point at infinity. Projection at the center is undefined.
 
 | Executable in `build/bin/` | Input |
 | --- | --- |
@@ -23,7 +23,7 @@ This projects $(2,4,-1)$ from $(0,0,1)$ onto $z=0$. The result `[ 2, 4, 0, 2 ]` 
 | `inverse-matrix-calculator` | Dimension from 1 to 1024, then entries in row order. Uses scaled partial pivoting. |
 | `quaternion-multiplication` | Run the built-in example or supply eight command-line arguments in the order `w1 x1 y1 z1 w2 x2 y2 z2`. |
 
-For example, `build/bin/quaternion-multiplication 0 1 0 0 0 0 1 0` computes $ij=k$. Reverse the two groups of four to get $ji=-k$.
+For example, `build/bin/quaternion-multiplication 0 1 0 0 0 0 1 0` computes **ij = k**. Reverse the two groups of four to get **ji = −k**.
 
 ## Course guide in Bulgarian
 
@@ -38,8 +38,8 @@ For example, `build/bin/quaternion-multiplication 0 1 0 0 0 0 1 0` computes $ij=
   - Безкрайни елементи в равнината. Разширена евклидова равнина  
   - Хомогенни координати в пространството
   - Безкрайни елементи в пространството. Разширено евклидово пространство.
-  - Линейни трансформации на $𝔼_2^\star$
-  - Линейни трансформации на $𝔼_3^\star$. Централно проектиране
+  - Линейни трансформации на **E₂⋆**
+  - Линейни трансформации на **E₃⋆**. Централно проектиране
 
 - 🔹 **Афинни и ортогонални трансформации в равнината**
   - Класификация на еднаквостите в равнината   
@@ -64,9 +64,9 @@ For example, `build/bin/quaternion-multiplication 0 1 0 0 0 0 1 0` computes $ij=
 
 ## ❓ Защо точно разширените евклидови пространства?
 
-> Кратко сравнение между $𝔼_2$ и $𝔼_2^\star$:
+> Сравнение между евклидовата равнина **E₂** и разширената евклидова равнина **E₂⋆**
 
-| Критерий | 𝔼<sub>2</sub> | 𝔼<sub>2</sub><sup>∗</sup> |
+| Критерий | E₂ | E₂⋆ |
 |:---------|:-------------|:--------------------------|
 | 📍 Координати | Използват се обикновени координати от вида `(x, y)` | Използват се хомогенни координати от вида `(x, y, t)` |
 | 🔹 Точки | Описват се само крайните точки в равнината | Описват се както крайни, така и безкрайни елементи |
