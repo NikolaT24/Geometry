@@ -35,6 +35,7 @@ int main() {
         matrix[i][i + n] = 1.0;
     }
 
+    constexpr auto underflow = "Error: Numerical underflow during inversion. Rescale the matrix.\n";
     for (int i = 0; i < n; ++i) {
         // Scale each pivot candidate relative to its original row.
         int max_row = i;
@@ -56,14 +57,25 @@ int main() {
 
         const auto pivot = matrix[i][i];
         for (int j = 0; j < 2 * n; ++j) {
+            // A lost entry can be amplified again by a later pivot.
+            const auto entry = matrix[i][j];
             matrix[i][j] /= pivot;
+            if (entry != 0 && matrix[i][j] == 0) {
+                std::cerr << underflow;
+                return 1;
+            }
         }
 
         for (int k = 0; k < n; ++k) {
             if (k != i) {
                 const auto factor = matrix[k][i];
                 for (int j = 0; j < 2 * n; ++j) {
-                    matrix[k][j] -= factor * matrix[i][j];
+                    const auto product = factor * matrix[i][j];
+                    if (product == 0 && factor != 0 && matrix[i][j] != 0) {
+                        std::cerr << underflow;
+                        return 1;
+                    }
+                    matrix[k][j] -= product;
                 }
             }
         }
