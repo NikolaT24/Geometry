@@ -52,6 +52,17 @@ class Calculators(unittest.TestCase):
         self.assertEqual(self.rows(INVERSE, "2 0 2 1 3"), [[-1.5, 1], [0.5, 0]])
         self.assertEqual(self.rows(INVERSE, "2 1e-12 0 0 1e12"), [[1e12, 0], [0, 1e-12]])
 
+    def test_inverse_does_not_silently_drop_nonzero_entries(self):
+        # The true off-diagonal entry is -1e-3000. Row normalization in
+        # the upper case and elimination in the lower case need 1e-6000.
+        for data in ("2 1e3000 1e-3000 0 1e-3000", "2 1e3000 0 1e-3000 1e-3000"):
+            output = self.execute(INVERSE, data, invalid=True)
+            self.assertNotIn("Inverse Matrix", output)
+        self.assertEqual(self.rows(INVERSE, "2 1e100 1e-100 0 1e-100"),
+                         [[1e-100, -1e-100], [0, 1e100]])
+        self.assertEqual(self.rows(INVERSE, "2 1e100 0 1e-100 1e-100"),
+                         [[1e-100, 0], [-1e-100, 1e100]])
+
     def test_bad_dimensions_and_singular_matrices(self):
         for data in ("0", "-1", "1.5", "1025", "2 1 2 2 4", "1 0"):
             self.execute(INVERSE, data, invalid=True)
